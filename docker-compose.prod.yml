@@ -1,0 +1,39 @@
+services:
+  auth-service:
+    build: .
+    image: auth-service:latest
+    container_name: auth-service
+    ports:
+      - "80:9090"
+    environment:
+      - PORT=9090
+      - JWT_SECRET=${JWT_SECRET:?JWT_SECRET must be set}
+    restart: always
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/auth-service", "-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+        reservations:
+          cpus: "0.25"
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - auth-net
+
+networks:
+  auth-net:
+    driver: bridge

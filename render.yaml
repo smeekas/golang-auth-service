@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: auth-service
+    runtime: docker
+    repo: https://github.com/smeekas/Golang-auth
+    branch: master
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: "10000"
